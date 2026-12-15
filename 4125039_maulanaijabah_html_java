@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Kontak</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            height: 100px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #success {
+            color: green;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Hubungi Saya</h2>
+
+    <form id="contactForm">
+
+        <label for="nama">Nama</label>
+        <input type="text" id="nama" placeholder="Masukkan nama">
+        <div class="error" id="errorNama"></div>
+
+        <label for="email">Email</label>
+        <input type="text" id="email" placeholder="Masukkan email">
+        <div class="error" id="errorEmail"></div>
+
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" placeholder="Tulis pesan Anda"></textarea>
+        <div class="error" id="errorPesan"></div>
+
+        <button type="submit">Kirim Pesan</button>
+
+        <div id="success"></div>
+
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById("contactForm");
+
+    const nama = document.getElementById("nama");
+    const email = document.getElementById("email");
+    const pesan = document.getElementById("pesan");
+
+    const errorNama = document.getElementById("errorNama");
+    const errorEmail = document.getElementById("errorEmail");
+    const errorPesan = document.getElementById("errorPesan");
+
+    const success = document.getElementById("success");
+
+    // Event submit
+    form.addEventListener("submit", function(event) {
+
+        // Mencegah halaman reload
+        event.preventDefault();
+
+        let valid = true;
+
+        // Menghapus pesan sebelumnya
+        errorNama.textContent = "";
+        errorEmail.textContent = "";
+        errorPesan.textContent = "";
+        success.textContent = "";
+
+        // Validasi Nama
+        if (nama.value.trim() === "") {
+            errorNama.textContent = "Nama wajib diisi!";
+            valid = false;
+        }
+
+        // Validasi Email
+        if (email.value.trim() === "") {
+            errorEmail.textContent = "Email wajib diisi!";
+            valid = false;
+        } else if (!email.value.includes("@")) {
+            errorEmail.textContent = "Email harus mengandung karakter @!";
+            valid = false;
+        }
+
+        // Validasi Pesan
+        if (pesan.value.trim() === "") {
+            errorPesan.textContent = "Pesan wajib diisi!";
+            valid = false;
+        } else if (pesan.value.trim().length < 10) {
+            errorPesan.textContent =
+                "Pesan minimal harus 10 karakter!";
+            valid = false;
+        }
+
+        // Jika semua valid
+        if (valid) {
+            success.textContent = "Pesan berhasil dikirim!";
+
+            alert("Pesan berhasil dikirim!");
+
+            // Mengosongkan form
+            form.reset();
+
+            // Menghapus semua pesan error
+            errorNama.textContent = "";
+            errorEmail.textContent = "";
+            errorPesan.textContent = "";
+        }
+    });
+
+    // Event tambahan: validasi saat pengguna meninggalkan field
+    nama.addEventListener("change", function() {
+        if (nama.value.trim() === "") {
+            errorNama.textContent = "Nama wajib diisi!";
+        } else {
+            errorNama.textContent = "";
+        }
+    });
+
+    email.addEventListener("change", function() {
+        if (email.value.trim() === "") {
+            errorEmail.textContent = "Email wajib diisi!";
+        } else if (!email.value.includes("@")) {
+            errorEmail.textContent = "Email harus mengandung karakter @!";
+        } else {
+            errorEmail.textContent = "";
+        }
+    });
+
+    pesan.addEventListener("change", function() {
+        if (pesan.value.trim().length < 10) {
+            errorPesan.textContent = "Pesan minimal harus 10 karakter!";
+        } else {
+            errorPesan.textContent = "";
+        }
+    });
+
+</script>
+
+</body>
+</html>
